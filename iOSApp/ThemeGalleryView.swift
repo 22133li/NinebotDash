@@ -253,7 +253,7 @@ struct ThemeGalleryView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             GeometryReader { geo in
                 let isWide = geo.size.width >= 600 && geo.size.width > geo.size.height
                 Group {
@@ -263,7 +263,6 @@ struct ThemeGalleryView: View {
                                 previewStage(maxPreviewHeight: geo.size.height * 0.58)
                                     .padding(.bottom, 8)
                             }
-                            .scrollIndicators(.hidden)
                             .frame(maxWidth: .infinity)
 
                             VStack(spacing: 8) {
@@ -292,7 +291,6 @@ struct ThemeGalleryView: View {
             }
             .navigationTitle("仪表主题画廊")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(DS.bg, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button { dismiss() } label: { Text("关闭").fontWeight(.semibold) }
@@ -548,7 +546,6 @@ struct ThemeGalleryView: View {
                 .padding(.horizontal, horizontalPadding)
                 .padding(.bottom, 12)
             }
-            .scrollIndicators(.hidden)
             .onAppear {
                 proxy.scrollTo(inspectedTheme, anchor: .center)
             }
