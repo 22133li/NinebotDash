@@ -30,7 +30,7 @@ struct ExternalControllerSettingsView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 enableAndKindSection
                 if cfg.enabled {
@@ -458,7 +458,7 @@ private struct ExternalControllerScannerSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 if controller.discoveredControllerDevices.isEmpty {
                     HStack(spacing: 10) {

@@ -67,7 +67,7 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
-            NavigationStack {
+            NavigationView {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
                         if controller.isUpdateAvailable && !controller.updateBannerDismissed,
@@ -165,14 +165,12 @@ struct ContentView: View {
                     .padding(.top, 4)
                     .padding(.bottom, 12)
                 }
-                .scrollIndicators(.hidden)
                 .background(DS.bg.ignoresSafeArea())
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     streamActionBar
                 }
                 .navigationTitle("NinebotDash")
                 .navigationBarTitleDisplayMode(.large)
-                .toolbarBackground(DS.bg, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
@@ -1519,7 +1517,6 @@ private struct WelcomeNoticeOverlay: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 36)
             }
-            .scrollIndicators(.hidden)
         }
     }
 }
@@ -1587,7 +1584,7 @@ private struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 Section("功能") {
                     SettingsNavRow(
@@ -1689,7 +1686,7 @@ private struct SettingsSheet: View {
                             )
                         }
                         if let detected = controller.detectedDashboardWiFi {
-                            LabeledContent("已检测到仪表 Wi-Fi", value: detected.gatewayIP)
+                            HStack { Text("已检测到仪表 Wi-Fi"); Spacer(); Text(detected.gatewayIP).foregroundColor(.secondary) }
                                 .font(.caption.monospacedDigit())
                         }
                     }
@@ -1752,7 +1749,7 @@ private struct SettingsSheet: View {
                 }
 
                 Section("关于") {
-                    LabeledContent("版本", value: controller.appVersionLabel)
+                    HStack { Text("版本"); Spacer(); Text(controller.appVersionLabel).foregroundColor(.secondary) }
                     Button {
                         if controller.isUpdateAvailable {
                             let target = AppUpdateChecker.sanitizedReleaseURL(controller.latestReleaseInfo?.releaseURL)
@@ -1782,7 +1779,7 @@ private struct SettingsSheet: View {
                         if let url = URL(string: target) { openURL(url) }
                     }
                     SettingsNavRow(title: "免费声明与使用步骤", icon: "info.circle", tint: Color(hex: 0xF59E0B), action: onOpenWelcomeNotice)
-                    LabeledContent("本机地址", value: controller.localIP)
+                    HStack { Text("本机地址"); Spacer(); Text(controller.localIP).foregroundColor(.secondary) }
                 }
             }
             .navigationTitle("设置")

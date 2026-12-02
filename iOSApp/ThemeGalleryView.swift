@@ -222,7 +222,7 @@ struct ThemeGalleryView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     previewStageCard
@@ -250,14 +250,12 @@ struct ThemeGalleryView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 16)
             }
-            .scrollIndicators(.hidden)
             .background(DS.bg.ignoresSafeArea())
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 bottomApplyBar
             }
             .navigationTitle("仪表主题画廊")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(DS.bg, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("关闭") { dismiss() }
