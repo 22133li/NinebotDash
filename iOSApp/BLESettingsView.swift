@@ -44,7 +44,7 @@ struct BLESettingsView: View {
     @State private var autoProbeVoltage: Bool = true
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 statusAndPrioritySection
                 if controller.hasEverConnectedBLE {
@@ -349,7 +349,7 @@ struct BLESettingsView: View {
     }
 
     private var credentialGuideSheet: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 Section("第三方开源项目指路") {
                     VStack(alignment: .leading, spacing: 8) {
@@ -536,7 +536,7 @@ private struct BLEScannerSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 if controller.discoveredBLEDevices.isEmpty {
                     HStack(spacing: 10) {
