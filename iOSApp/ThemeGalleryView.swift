@@ -258,8 +258,7 @@ struct ThemeGalleryView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("关闭") { dismiss() }
-                        .fontWeight(.semibold)
+                    Button { dismiss() } label: { Text("关闭").fontWeight(.semibold) }
                 }
             }
             .onAppear {

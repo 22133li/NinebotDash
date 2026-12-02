@@ -886,9 +886,9 @@ private struct SectionHeader<Trailing: View>: View {
     var body: some View {
         HStack {
             Text(title)
+                .tracking(0.5)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(DS.textSecondary)
-                .tracking(0.5)
             Spacer()
             trailing
         }
@@ -1786,8 +1786,7 @@ private struct SettingsSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("完成") { dismiss() }
-                        .fontWeight(.semibold)
+                    Button { dismiss() } label: { Text("完成").fontWeight(.semibold) }
                 }
             }
         }
