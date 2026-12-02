@@ -295,8 +295,7 @@ struct ThemeGalleryView: View {
             .toolbarBackground(DS.bg, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("关闭") { dismiss() }
-                        .fontWeight(.semibold)
+                    Button { dismiss() } label: { Text("关闭").fontWeight(.semibold) }
                 }
             }
             .onAppear {
