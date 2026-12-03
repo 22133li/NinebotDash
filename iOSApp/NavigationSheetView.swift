@@ -21,7 +21,7 @@ struct NavigationSheetView: View {
     @State private var searchDebounceTask: Task<Void, Never>?
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 if controller.isDemoMode {
                     Section("离线动态插拔演示") {

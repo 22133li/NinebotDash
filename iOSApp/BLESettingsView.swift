@@ -43,7 +43,7 @@ struct BLESettingsView: View {
     @State private var autoProbeVoltage: Bool = true
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 statusAndPrioritySection
                 oneClickPairingSection
@@ -733,7 +733,7 @@ private struct BLEScannerSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 if controller.discoveredBLEDevices.isEmpty {
                     HStack(spacing: 10) {
@@ -803,7 +803,7 @@ private struct BLEOneClickPairingScannerSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 Section {
                     if candidateDevices.isEmpty {

@@ -490,7 +490,6 @@ struct ThemeGalleryView: View {
                             previewStage(maxPreviewHeight: geo.size.height * 0.56)
                                 .padding(.bottom, 8)
                         }
-                        .scrollIndicators(.hidden)
                         .frame(maxWidth: .infinity)
 
                         VStack(spacing: 8) {
@@ -548,8 +547,6 @@ struct ThemeGalleryView: View {
                 isFavorite: controller.favoriteThemes.contains(inspectedTheme),
                 onToggleFavorite: { toggleFavorite(inspectedTheme) }
             )
-            .presentationDetents([.medium, .large])
-            .presentationDragIndicator(.visible)
         }
         .overlay {
             if isZoomed {
@@ -921,7 +918,6 @@ struct ThemeGalleryView: View {
                     .padding(.bottom, 12)
                 }
             }
-            .scrollIndicators(.hidden)
             .onAppear {
                 if (inspectedIndex ?? 0) >= 2 {
                     proxy.scrollTo(inspectedTheme, anchor: .top)
@@ -1254,7 +1250,7 @@ private struct ThemeDetailSheet: View {
     let onToggleFavorite: () -> Void
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 8) {
@@ -1340,8 +1336,7 @@ private struct ThemeDetailSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("完成") { dismiss() }
-                        .fontWeight(.semibold)
+                    Button { dismiss() } label: { Text("完成").fontWeight(.semibold) }
                 }
             }
         }

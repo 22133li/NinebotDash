@@ -60,7 +60,6 @@ struct WhatsNewOverlayView: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 36)
             }
-            .scrollIndicators(.hidden)
         }
     }
 
