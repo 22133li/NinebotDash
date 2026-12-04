@@ -61,8 +61,8 @@ struct BLESettingsView: View {
     }
 
     var body: some View {
-        if embedsInNavigationStack {
-            NavigationStack {
+        if embedsInNavigationView {
+            NavigationView {
                 pageContent
             }
         } else {
@@ -795,7 +795,7 @@ private struct BLEScannerSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 if controller.discoveredBLEDevices.isEmpty {
                     HStack(spacing: 10) {

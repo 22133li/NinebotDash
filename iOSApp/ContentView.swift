@@ -411,7 +411,6 @@ struct ContentView: View {
             .padding(.top, 4)
             .padding(.bottom, 12)
         }
-        .scrollIndicators(.hidden)
         .background(
             GeometryReader { geo in
                 Color.clear
@@ -1057,9 +1056,9 @@ private struct SectionHeader<Trailing: View>: View {
     var body: some View {
         HStack {
             Text(title)
+                .tracking(0.5)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(DS.textSecondary)
-                .tracking(0.5)
             Spacer()
             trailing
         }
@@ -1677,7 +1676,6 @@ private struct WelcomeNoticeOverlay: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 36)
             }
-            .scrollIndicators(.hidden)
         }
     }
 }
@@ -1735,25 +1733,16 @@ private struct SettingsNavRow: View {
 }
 
 private struct SettingsSheet: View {
-    private enum Subpage: Hashable {
-        case navigation
-        case battery
-        case ble
-        case bikeLaunchAutomation
-        case externalController
-    }
-
     @Environment(\.openURL) private var openURL
     @ObservedObject var controller: DashboardController
     @Binding var appearance: PanelAppearance
     let onOpenWhatsNew: () -> Void
     let onOpenWelcomeNotice: () -> Void
     @Environment(\.dismiss) private var dismiss
-    @State private var navigationPath: [Subpage] = []
     @State private var copiedURLHint = false
 
     var body: some View {
-        NavigationStack(path: $navigationPath) {
+        NavigationView {
             Form {
                 Section("面板外观") {
                     Picker("面板外观", selection: $appearance) {
@@ -1765,7 +1754,7 @@ private struct SettingsSheet: View {
                 }
 
                 Section("功能") {
-                    NavigationLink(value: Subpage.navigation) {
+                    NavigationLink(destination: NavigationSheetView(controller: controller, embedsInNavigationStack: false, onDone: popSubpage)) {
                         SettingsLabel(
                             title: "高德骑行导航",
                             subtitle: controller.amapKeyConfigured
@@ -1775,7 +1764,7 @@ private struct SettingsSheet: View {
                             tint: DS.accent
                         )
                     }
-                    NavigationLink(value: Subpage.battery) {
+                    NavigationLink(destination: BatterySettingsView(controller: controller, embedsInNavigationStack: false, onDone: popSubpage)) {
                         SettingsLabel(
                             title: "电量与电压",
                             subtitle: controller.resolvedBattery.summaryText,
@@ -1784,7 +1773,7 @@ private struct SettingsSheet: View {
                         )
                     }
                     if controller.dashboardModel.brand != .zeeho {
-                        NavigationLink(value: Subpage.ble) {
+                        NavigationLink(destination: BLESettingsView(controller: controller, initialPage: .settings, embedsInNavigationStack: false, onDone: popSubpage)) {
                             SettingsLabel(
                                 title: "九号车辆蓝牙",
                                 subtitle: controller.hasValidBLECredentials
@@ -1794,7 +1783,7 @@ private struct SettingsSheet: View {
                                 tint: DS.blue
                             )
                         }
-                        NavigationLink(value: Subpage.bikeLaunchAutomation) {
+                        NavigationLink(destination: BikeLaunchAutomationView(onDone: popSubpage)) {
                             SettingsLabel(
                                 title: "连接车辆蓝牙时打开 App",
                                 subtitle: "通过系统「快捷指令」上车自动拉起 App",
@@ -1803,7 +1792,7 @@ private struct SettingsSheet: View {
                             )
                         }
                     }
-                    NavigationLink(value: Subpage.externalController) {
+                    NavigationLink(destination: ExternalControllerSettingsView(controller: controller, embedsInNavigationStack: false, onDone: popSubpage)) {
                         SettingsLabel(
                             title: "外接控制器",
                             subtitle: controller.externalControllerConfig.enabled
@@ -1909,7 +1898,7 @@ private struct SettingsSheet: View {
                             )
                         }
                         if let detected = controller.detectedDashboardWiFi {
-                            LabeledContent("已检测到仪表 Wi-Fi", value: detected.gatewayIP)
+                            HStack { Text("已检测到仪表 Wi-Fi"); Spacer(); Text(detected.gatewayIP).foregroundColor(.secondary) }
                                 .font(.caption.monospacedDigit())
                         }
                     }
@@ -2116,7 +2105,7 @@ private struct SettingsSheet: View {
                 }
 
                 Section("关于") {
-                    LabeledContent("版本", value: controller.appVersionLabel)
+                    HStack { Text("版本"); Spacer(); Text(controller.appVersionLabel).foregroundColor(.secondary) }
                     Button {
                         if controller.isUpdateAvailable {
                             let target = AppUpdateChecker.sanitizedReleaseURL(controller.latestReleaseInfo?.releaseURL)
@@ -2153,60 +2142,22 @@ private struct SettingsSheet: View {
                         action: onOpenWhatsNew
                     )
                     SettingsNavRow(title: "免费声明与使用步骤", icon: "info.circle", tint: DS.amber, action: onOpenWelcomeNotice)
-                    LabeledContent("本机地址", value: controller.localIP)
+                    HStack { Text("本机地址"); Spacer(); Text(controller.localIP).foregroundColor(.secondary) }
                 }
             }
             .navigationTitle("设置")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("完成") { dismiss() }
-                        .fontWeight(.semibold)
-                }
-            }
-            .navigationDestination(for: Subpage.self) { subpage in
-                switch subpage {
-                case .navigation:
-                    NavigationSheetView(
-                        controller: controller,
-                        embedsInNavigationStack: false,
-                        onDone: popSubpage
-                    )
-                case .battery:
-                    BatterySettingsView(
-                        controller: controller,
-                        embedsInNavigationStack: false,
-                        onDone: popSubpage
-                    )
-                case .ble:
-                    BLESettingsView(
-                        controller: controller,
-                        initialPage: .settings,
-                        embedsInNavigationStack: false,
-                        onDone: popSubpage
-                    )
-                case .bikeLaunchAutomation:
-                    BikeLaunchAutomationView(onDone: popSubpage)
-                case .externalController:
-                    ExternalControllerSettingsView(
-                        controller: controller,
-                        embedsInNavigationStack: false,
-                        onDone: popSubpage
-                    )
+                    Button { dismiss() } label: { Text("完成").fontWeight(.semibold) }
                 }
             }
         }
         .tint(DS.accent)
-        .onChange(of: controller.dashboardModel) { model in
-            if model.brand == .zeeho {
-                navigationPath.removeAll { $0 == .ble || $0 == .bikeLaunchAutomation }
-            }
-        }
     }
 
     private func popSubpage() {
-        guard !navigationPath.isEmpty else { return }
-        navigationPath.removeLast()
+        dismiss()
     }
 
     private var fpsHintIsWarning: Bool {

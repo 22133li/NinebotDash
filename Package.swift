@@ -9,7 +9,7 @@ import PackageDescription
 let package = Package(
     name: "NinebotDash",
     platforms: [
-        .iOS(.v16),
+        .iOS(.v15),
         .macOS(.v13)
     ],
     products: [

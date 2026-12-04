@@ -39,8 +39,8 @@ struct BatterySettingsView: View {
     }
 
     var body: some View {
-        if embedsInNavigationStack {
-            NavigationStack {
+        if embedsInNavigationView {
+            NavigationView {
                 formContent
             }
         } else {
@@ -640,7 +640,7 @@ private struct BMSScannerSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 Section {
                     Toggle("显示附近全部蓝牙设备（已改名设备请开启）", isOn: $showAllDevices)
@@ -715,7 +715,7 @@ private struct XiaohaScannerSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 if controller.discoveredXiaohaReadings.isEmpty {
                     HStack(spacing: 10) {
