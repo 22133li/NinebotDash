@@ -23,7 +23,7 @@ struct NavigationSheetView: View {
     @State private var searchDebounceTask: Task<Void, Never>?
 
     var body: some View {
-        if embedsInNavigationView {
+        if embedsInNavigationStack {
             NavigationView {
                 formContent
             }

@@ -61,7 +61,7 @@ struct BLESettingsView: View {
     }
 
     var body: some View {
-        if embedsInNavigationView {
+        if embedsInNavigationStack {
             NavigationView {
                 pageContent
             }
